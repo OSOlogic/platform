@@ -1,6 +1,6 @@
 # Installing OSOLogic
 
-**(C) Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0
+**(C) Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0
 
 There are two ways to install OSOLogic on a board. Both configure the same
 stack — database, MQTT broker, runtime, gateways and the web Manager.

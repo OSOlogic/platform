@@ -1,6 +1,6 @@
 # RFC 0002 — OSOLogic driver model (file-defined, modular, non-core)
 
-**Status:** Draft · **Author:** José Roig Borrell · **© 2026 Roig Borrell S.L. · Ibercomp S.L.** · AGPL-3.0-or-later
+**Status:** Draft · **Author:** José Roig Borrell · **© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · AGPL-3.0-or-later
 
 > Design capture. Defines what an OSOLogic *driver* is, so drivers can be added by dropping
 > files — no core recompile — and so Home Assistant integrations can be "stripped" into them.

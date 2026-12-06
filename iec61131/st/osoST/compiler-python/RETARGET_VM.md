@@ -1,6 +1,6 @@
 # ostc → pcodevm retarget spec
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · AGPL-3.0-or-later
 
 > **Status: M1–M4 DONE and verified running on `osoruntime`.** The pure-Python compiler `ostc`
 > now emits bytecode the C VM (`runtime/pcodevm.c`) executes — the no-Java backend is **deployable**

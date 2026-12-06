@@ -1,6 +1,6 @@
 # OSOlogic Admin API — OpenAPI Spec
 
-**(C) Roig Borrell S.L. · Ibercomp S.L.**
+**(C) Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp**
 Part of [OSOlogic](https://github.com/OSOlogic/platform) — Open Industrial Automation Platform · AGPL-3.0
 
 ---

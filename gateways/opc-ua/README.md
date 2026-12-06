@@ -1,6 +1,6 @@
 # gateways/opc-ua — OPC-UA gateway
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.**
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp**
 Part of [OSOLogic](https://github.com/OSOlogic/platform) — The Modern & Open Automation Platform · AGPL-3.0
 
 ---
@@ -98,4 +98,4 @@ engineering units** — in both Python and C++.
 
 ---
 
-*OSOLogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOLogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

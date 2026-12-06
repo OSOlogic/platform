@@ -1,6 +1,6 @@
 # Deploying OSOLogic
 
-**(C) Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0
+**(C) Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0
 
 **Start here** to install, download and deploy OSOLogic on your PLC hardware —
 from a bare board to a running PLC.
@@ -77,4 +77,4 @@ The full, rendered documentation (developer + user guides) lives under
 
 ---
 
-*OSOLogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOLogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

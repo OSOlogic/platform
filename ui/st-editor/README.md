@@ -114,5 +114,5 @@ osoruntime scan cycle  ←→  osodb  (process tags)
 ---
 
 <div align="center">
-  <sub>(C) Jose Roig Borrell · Roig Borrell S.L. · Ibercomp S.L. — AGPL-3.0</sub>
+  <sub>(C) Jose Roig Borrell · Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp — AGPL-3.0</sub>
 </div>

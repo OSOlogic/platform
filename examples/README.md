@@ -1,6 +1,6 @@
 # OSOLogic examples
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 An Arduino-style library — from the simplest **Blink LED** to real machines — so you can copy, run and
 learn. Everything meets at the [`osodb`](../core/osodb) tags, so the *same* task appears in every language:

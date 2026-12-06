@@ -1,6 +1,6 @@
 # ui/hmi-web — Web HMI / SCADA
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 Browser-based HMI for OSOLogic — process visualization and operator control.
 Everything binds to **osodb** (the in-memory hub) through the REST API, so a
@@ -55,4 +55,4 @@ No build step — open `index.html` in a browser, or serve the folder.
 
 ---
 
-*OSOLogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOLogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

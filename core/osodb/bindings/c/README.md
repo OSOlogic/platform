@@ -1,6 +1,6 @@
 # osodb — C binding
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 A thin `extern "C"` API over the C++ [`osodb`](../../) hub (`MemoryHub`), so C code — notably the
 IEC 61131-3 runtime HAL ([`iec61131/st/osoST/runtime`](../../../../iec61131/st/osoST/runtime/)) — can

@@ -1,6 +1,6 @@
 # osodb driver catalog
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 **File-defined** drivers, loaded at runtime by `oso-driver` — **not compiled into the core**. Only a
 tiny set of drivers is core-native (Modbus, SPI); everything else lives here as files you can read,

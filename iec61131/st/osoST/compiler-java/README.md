@@ -103,5 +103,5 @@ curl -X POST http://localhost:8090/parse \
 ---
 
 <div align="center">
-  <sub>(C) Angel Miguel Zúñiga Schmemund &lt;miguel@ibercomp.com&gt; · Jose Roig Borrell · Roig Borrell S.L. · Ibercomp S.L. — AGPL-3.0</sub>
+  <sub>(C) Angel Miguel Zúñiga Schmemund &lt;miguel@ibercomp.com&gt; · Jose Roig Borrell · Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp — AGPL-3.0</sub>
 </div>

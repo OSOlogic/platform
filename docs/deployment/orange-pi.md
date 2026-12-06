@@ -1,6 +1,6 @@
 # Deploying OSOLogic on Orange Pi
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0
 
 The **Orange Pi** is OSOLogic's reference target — the platform that today's images, I/O
 layer and installer are validated against. This guide takes you from a blank board to a
@@ -95,4 +95,4 @@ open hardware designs under [`hardware/`](../../hardware/) and the I/O layer in
 
 ---
 
-*OSOLogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOLogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

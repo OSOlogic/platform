@@ -1,6 +1,6 @@
 # osodb adapters
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 Adapters connect the in-memory [`osodb`](../) cache to something durable or remote. They are
 the seam that makes osodb a *cache*: the hub stays fast and standard-C++, adapters carry the

@@ -12,7 +12,7 @@
 
 > **Community Edition** — the open-source core of OSOlogic, released under AGPL-3.0.
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.**
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp**
 
 An open-source hardware and software initiative to modernize industrial and home automation, bridging the gap between traditional PLC/SCADA/HMI systems and the powerful, flexible world of modern, software-defined computing.
 
@@ -230,7 +230,7 @@ that exposes tags/alarms/history as SQL tables, an **`oso-deploy`** helper, and 
 **hard-real-time MCU tier** (`firmware/osodb-mcu/`): a portable, allocation-free `osodb-embedded`
 store with a **board-profile** system that adapts to any board (Arduino, RP2040, ESP32, Raspberry
 Pi, Orange Pi, …) from a small YAML file, Zephyr + FreeRTOS targets, and included templates. New in
-1.5 is a **web ladder editor**: a dependency-free `borrell-ladder` engine (compiler + allocation-free
+1.5 is a **web ladder editor**: a dependency-free `ladder` engine (compiler + allocation-free
 runtime, interchangeable with PlantManager / PLC4PC-NG), an SVG editor with online simulation and
 graphical editing, and a deploy chain that lowers a ladder to osoST Structured Text → P-code. We are
 actively building out the scaffold and hardening the codebase through
@@ -275,4 +275,4 @@ See [LICENSING.md](./LICENSING.md) for the full breakdown, [CLA.md](./CLA.md) fo
 
 ---
 
-*OSOlogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOlogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

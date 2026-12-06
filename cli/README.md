@@ -1,6 +1,6 @@
 # cli/ — OSOlogic® Command-Line Tools
 
-**(C) Roig Borrell S.L. · Ibercomp S.L.**
+**(C) Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp**
 Part of [OSOlogic](https://github.com/OSOlogic/platform) — Open Industrial Automation Platform · AGPL-3.0
 
 ---
@@ -37,4 +37,4 @@ System diagnostics tool. Reports RT scheduling latency, CPU and memory usage, ne
 
 ---
 
-*OSOlogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOlogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

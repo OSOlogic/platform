@@ -1,6 +1,6 @@
 # osodb — the real-time data cache of OSOLogic
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 > Automation is about **data**. OSOLogic is data-centric: everything — hardware, SQL,
 > OPC-UA, MQTT, REST, MCP — meets at the data. **MariaDB is the central hub and source of

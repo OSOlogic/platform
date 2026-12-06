@@ -1,6 +1,6 @@
 # hardware/ — OSOlogic® Open Hardware Designs
 
-**(C) Roig Borrell S.L. · Ibercomp S.L.**
+**(C) Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp**
 Part of [OSOlogic](https://github.com/OSOlogic/platform) — Open Industrial Automation Platform · CERN-OHL-S-2.0
 
 ---
@@ -33,4 +33,4 @@ Mechanical designs for DIN-rail enclosures and panel-mount housings. Includes 3D
 
 ---
 
-*OSOlogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOlogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

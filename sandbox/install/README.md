@@ -1,6 +1,6 @@
 # Install the OSOLogic sandbox — 1 command / 1 double-click
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · AGPL-3.0-or-later
 
 Brings up a full OSOLogic on **x86_64** (MariaDB + osodb + REST + OPC-UA + every web UI) with Docker,
 then opens **http://localhost:8080**. Needs Docker (the installer checks/guides you).

@@ -1,6 +1,6 @@
 # OPC-UA gateway — native C++ (open62541)
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 A native C++ OPC-UA server built on [open62541](https://open62541.org), reading the
 [`osodb`](../../../../core/osodb) hub in-process. It honours the **same contract** as the

@@ -1,6 +1,6 @@
 # Connectivity & device support
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 What OSOLogic can talk to. Everything lands in the same place — the
 [`osodb`](../core/osodb) data hub — so once a device is connected, every surface

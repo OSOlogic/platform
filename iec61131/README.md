@@ -1,6 +1,6 @@
 # iec61131/ — OSOlogic® IEC 61131-3 Language Engines
 
-**(C) Roig Borrell S.L. · Ibercomp S.L.**
+**(C) Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp**
 Part of [OSOlogic](https://github.com/OSOlogic/platform) — Open Industrial Automation Platform · AGPL-3.0
 
 ---
@@ -47,4 +47,4 @@ Conformance tests, language-specific unit tests, and regression suites for all f
 
 ---
 
-*OSOlogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOlogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

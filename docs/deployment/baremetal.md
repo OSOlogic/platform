@@ -1,6 +1,6 @@
 # Deploying OSOLogic on microcontrollers (baremetal)
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 > **Status: 🔜 Planned.** A dedicated baremetal line for **RP2040 · STM32 · ESP32**. These are
 > the smallest OSOLogic targets — no Linux, no database, no installer. Instead of running a
@@ -48,4 +48,4 @@ Bootloader and shared baremetal pieces: [`os-dist/osologic-baremetal/`](../../os
 Interested in the MCU line, or building a board around it? Track or contribute on
 [GitHub](https://github.com/OSOlogic/platform).
 
-*OSOLogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOLogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

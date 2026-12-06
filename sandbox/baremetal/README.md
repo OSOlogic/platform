@@ -1,6 +1,6 @@
 # Bare-metal install (Linux, no Docker)
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · AGPL-3.0-or-later
 
 ```bash
 sudo sandbox/baremetal/install.sh

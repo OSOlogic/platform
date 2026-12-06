@@ -8,10 +8,10 @@ This project adheres to [Semantic Versioning](https://semver.org). Dates are ISO
 
 ## [v1.5.0] — "Teddy" — 2026-12-05
 
-### Web ladder editor (borrell-ladder)
+### Web ladder editor
 
 - **`iec61131/ladder/engine/` — a dependency-free JS ladder engine.** The source model, the
-  `borrell-ladder` JSON format, a compiler (correct series/parallel branch joins) and an
+  ladder JSON format, a compiler (correct series/parallel branch joins) and an
   allocation-free scan runtime (IEC timers/counters, subprograms with CALL/RET, periodic and
   first-scan POUs), plus IEC 61131-3 Structured Text export and an osoST-dialect emitter. One
   ladder interchangeable across OSOlogic, PlantManager and PLC4PC-NG. Includes a test suite
@@ -19,7 +19,7 @@ This project adheres to [Semantic Versioning](https://semver.org). Dates are ISO
 - **`iec61131/ladder/web/` — a web ladder editor.** An SVG editor that renders and edits the model
   (palette, place/erase/link, per-rung structure) with an **online simulation** (energised rungs in
   green) driven by the JS runtime, plus diagnostics, a variables/forcing view and ST.
-- **Deploy chain.** `borrell-ladder → osoST Structured Text → P-code HEX + osodb bindings`, bundled
+- **Deploy chain.** `ladder → osoST Structured Text → P-code HEX + osodb bindings`, bundled
   as an `.osoproj`. New `/api/v1/ladder` routes (`save`, `compile`) in `sandbox/core/oso_core.py`
   run the emitter and the osoST compiler and register the project for `/projects/<id>/activate`.
 

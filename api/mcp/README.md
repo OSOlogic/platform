@@ -1,6 +1,6 @@
 # api/mcp — Model Context Protocol interface
 
-**(C) Roig Borrell S.L. · Ibercomp S.L.**
+**(C) Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp**
 Part of [OSOlogic](https://github.com/OSOlogic/platform) — The Modern & Open Automation Platform · AGPL-3.0
 
 ---
@@ -49,4 +49,4 @@ and streaming updates are part of the OSOlogic Enterprise security and AI add-on
 
 ---
 
-*OSOlogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOlogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

@@ -1,6 +1,6 @@
 # oso-strip-hass — Home Assistant integration → OSOLogic driver candidates
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 Implements the *strip* process of [RFC 0002](../../standard/rfcs/0002-osologic-driver-model.md): sweep
 HA integration `manifest.json` files, classify by **transport** (inferred from `requirements` +

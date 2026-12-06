@@ -1,6 +1,6 @@
 # Advanced Real-Time Multi-Axis CNC — *Enterprise add-on*
 
-**(C) Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOlogic](https://github.com/OSOlogic/platform)
+**(C) Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOlogic](https://github.com/OSOlogic/platform)
 
 > **This is an Enterprise module.** The interface and this documentation are part of the
 > Community Edition; the implementation ships with **OSOlogic Enterprise**. Build and test

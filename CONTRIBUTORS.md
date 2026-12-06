@@ -1,7 +1,8 @@
 # Contributors
 
-OSOlogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.**,
-who hold the copyright to the project. We are grateful to everyone who has helped build it.
+OSOlogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and
+**Borrell USA Corp**. The copyright to the project is held by **Roig Borrell S.L.** and
+**Ibercomp S.L.** We are grateful to everyone who has helped build it.
 
 ## Founders
 

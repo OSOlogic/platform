@@ -1,6 +1,6 @@
 # RFC 0001 — Protocol & Integrations Manager
 
-**Status:** Draft · **Author:** José Roig Borrell · **© 2026 Roig Borrell S.L. · Ibercomp S.L.** · AGPL-3.0-or-later
+**Status:** Draft · **Author:** José Roig Borrell · **© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · AGPL-3.0-or-later
 
 > Design capture. Not yet implemented — this RFC defines the model so we can build it next.
 

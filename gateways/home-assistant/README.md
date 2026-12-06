@@ -1,6 +1,6 @@
 # gateways/home-assistant — Home Assistant compatibility gateway
 
-**© 2026 Roig Borrell S.L. · Ibercomp S.L.** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
+**© 2026 Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp** · Part of [OSOLogic](https://github.com/OSOlogic/platform) · AGPL-3.0-or-later
 
 An **optional compatibility gateway** that lets OSOLogic **interoperate with
 [Home Assistant](https://www.home-assistant.io/)**. Through HA's open REST and
@@ -90,4 +90,4 @@ schema are minimal and evolving.
 
 ---
 
-*OSOLogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOLogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***

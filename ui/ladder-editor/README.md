@@ -77,5 +77,5 @@ This folder (`ui/ladder-editor/`) is the **integration layer** that embeds osoLa
 ---
 
 <div align="center">
-  <sub>(C) Jose Roig Borrell · Roig Borrell S.L. · Ibercomp S.L. — AGPL-3.0</sub>
+  <sub>(C) Jose Roig Borrell · Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp — AGPL-3.0</sub>
 </div>

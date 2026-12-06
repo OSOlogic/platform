@@ -1,6 +1,6 @@
 # docs/ — OSOlogic® Documentation
 
-**(C) Roig Borrell S.L. · Ibercomp S.L.**
+**(C) Roig Borrell S.L. · Ibercomp S.L. · Borrell USA Corp**
 Part of [OSOlogic](https://github.com/OSOlogic/platform) — Open Industrial Automation Platform · CC-BY-4.0
 
 ---
@@ -31,4 +31,4 @@ Practical guides for operators and system integrators: installing OSOlogic on a 
 
 ---
 
-*OSOlogic® is developed and maintained by **Roig Borrell S.L.** and **Ibercomp S.L.***
+*OSOlogic® is developed and maintained by **Roig Borrell S.L.**, **Ibercomp S.L.** and **Borrell USA Corp***
