@@ -1,0 +1,334 @@
+{
+  "format": "borrell-ladder",
+  "version": 2,
+  "name": "subprogramas",
+  "description": "main llama a arranque_bombas (en automático) y a alarmas; init fija la consigna en el primer scan; parpadeo cada 500 ms",
+  "marks": [
+    {
+      "name": "M.Consigna",
+      "type": "number"
+    },
+    {
+      "name": "M.Inicializado",
+      "type": "bool"
+    }
+  ],
+  "rungs": [
+    {
+      "section": "Bombas",
+      "comment": "En automático se ejecuta arranque_bombas; fuera de automático sus salidas conservan el valor",
+      "rows": 1,
+      "cols": 2,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "type": "NO",
+          "op": "DI.Auto"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "type": "CALL",
+          "op": "arranque_bombas"
+        }
+      ]
+    },
+    {
+      "comment": "Fuera de automático se paran las dos bombas",
+      "rows": 1,
+      "cols": 3,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "type": "NC",
+          "op": "DI.Auto"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "type": "RESET",
+          "op": "DO.Bomba1"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "type": "RESET",
+          "op": "DO.Bomba2"
+        }
+      ]
+    },
+    {
+      "section": "Alarmas",
+      "comment": "Las alarmas se evalúan en cada scan",
+      "rows": 1,
+      "cols": 1,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "type": "CALL",
+          "op": "alarmas"
+        }
+      ]
+    },
+    {
+      "comment": "Sirena y piloto intermitente de alarma",
+      "rows": 2,
+      "cols": 2,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "type": "NO",
+          "op": "M.Alarma"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "type": "COIL",
+          "op": "DO.Sirena"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "type": "NO",
+          "op": "M.Alarma"
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "type": "COIL",
+          "op": "M.PilotoAlarma"
+        }
+      ]
+    },
+    {
+      "rows": 1,
+      "cols": 3,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "type": "NO",
+          "op": "M.PilotoAlarma"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "type": "NO",
+          "op": "M.Parpadeo"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "type": "COIL",
+          "op": "DO.Piloto"
+        }
+      ]
+    }
+  ],
+  "subprograms": [
+    {
+      "name": "init",
+      "comment": "Primer scan tras un arranque en frío",
+      "run": "init",
+      "rungs": [
+        {
+          "comment": "Consigna de nivel por defecto",
+          "rows": 1,
+          "cols": 2,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "type": "MOVE",
+              "src": "80",
+              "dst": "M.Consigna"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "type": "SET",
+              "op": "M.Inicializado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arranque_bombas",
+      "comment": "Bomba 1 con enclavamiento; bomba 2 entra 5 s después",
+      "rungs": [
+        {
+          "rows": 2,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "type": "NO",
+              "op": "DI.Marcha"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "type": "NO",
+              "op": "DO.Bomba1"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "type": "NC",
+              "op": "DI.Paro"
+            },
+            {
+              "row": 0,
+              "col": 2,
+              "type": "COIL",
+              "op": "DO.Bomba1"
+            }
+          ],
+          "links": [
+            {
+              "row": 0,
+              "col": 1
+            }
+          ]
+        },
+        {
+          "rows": 1,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "type": "NO",
+              "op": "DO.Bomba1"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "type": "TON",
+              "instance": "T_Bomba2",
+              "preset": "5000"
+            },
+            {
+              "row": 0,
+              "col": 2,
+              "type": "COIL",
+              "op": "DO.Bomba2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alarmas",
+      "comment": "Nivel alto mantenido 2 s o térmico",
+      "rungs": [
+        {
+          "comment": "Sin consigna todavía no hay alarmas",
+          "rows": 1,
+          "cols": 2,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "type": "NC",
+              "op": "M.Inicializado"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "type": "RET"
+            }
+          ]
+        },
+        {
+          "rows": 1,
+          "cols": 3,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "type": "GT",
+              "a": "AI.Nivel",
+              "b": "M.Consigna"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "type": "TON",
+              "instance": "T_Nivel",
+              "preset": "2000"
+            },
+            {
+              "row": 0,
+              "col": 2,
+              "type": "COIL",
+              "op": "M.NivelAlto"
+            }
+          ]
+        },
+        {
+          "rows": 2,
+          "cols": 2,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "type": "NO",
+              "op": "M.NivelAlto"
+            },
+            {
+              "row": 1,
+              "col": 0,
+              "type": "NO",
+              "op": "DI.Termico"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "type": "COIL",
+              "op": "M.Alarma"
+            }
+          ],
+          "links": [
+            {
+              "row": 0,
+              "col": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "parpadeo",
+      "comment": "Intermitencia de 1 Hz para pilotos",
+      "run": "periodic",
+      "period": 500,
+      "rungs": [
+        {
+          "rows": 1,
+          "cols": 2,
+          "cells": [
+            {
+              "row": 0,
+              "col": 0,
+              "type": "NC",
+              "op": "M.Parpadeo"
+            },
+            {
+              "row": 0,
+              "col": 1,
+              "type": "COIL",
+              "op": "M.Parpadeo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

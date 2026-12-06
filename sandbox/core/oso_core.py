@@ -1183,6 +1183,128 @@ def drivers_unload(did):
     return {"ok": bool(v)}
 
 
+# ---- protocol builder (RFC 0001) — persist a built protocol as a loadable driver -----
+# ---- ladder (borrell-ladder) -> osoST ST -> ostc HEX -> .osoproj deploy ----
+# The JS engine (iec61131/ladder/engine) is the source of truth for the ladder semantics. The backend runs
+# it through a small node CLI to emit osoST-dialect ST + the osodb_bindings.cfg, compiles the ST to P-code
+# HEX with the osoST compiler (ostc), and bundles an .osoproj for /api/v1/projects/<id>/activate.
+IEC_DIR = os.path.join(UI_DIR, "iec61131")
+LADDER_DIR = os.path.join(UI_DIR, "projects", "ladder")
+LADDER_CLI = os.path.join(IEC_DIR, "ladder", "osost-cli.mjs")
+OSOST_PY_DIR = os.path.join(IEC_DIR, "st", "osoST", "compiler-python")
+
+
+def _ladder_id_ok(pid):
+    return bool(pid) and bool(re.match(r"^[A-Za-z0-9._-]+$", pid))
+
+
+def ladder_list():
+    out = []
+    try:
+        for d in sorted(os.listdir(LADDER_DIR)):
+            p = os.path.join(LADDER_DIR, d, "program.json")
+            if os.path.isfile(p):
+                try:
+                    prog = json.load(open(p))
+                    out.append({"id": d, "name": prog.get("name", d), "version": prog.get("version", 1)})
+                except Exception:
+                    pass
+    except FileNotFoundError:
+        pass
+    return {"ladder": out}
+
+
+def ladder_save(body):
+    pid = (body.get("id") or "").strip()
+    if not _ladder_id_ok(pid):
+        return {"ok": False, "error": "invalid id (letters, digits, . _ - only)"}
+    prog = body.get("program")
+    if not isinstance(prog, dict) or prog.get("format") != "borrell-ladder":
+        return {"ok": False, "error": "program must be a borrell-ladder JSON object"}
+    d = os.path.join(LADDER_DIR, pid)
+    try:
+        os.makedirs(d, exist_ok=True)
+        json.dump(prog, open(os.path.join(d, "program.json"), "w"), indent=2)
+        log("info", f"ladder saved: {pid}")
+        return {"ok": True, "id": pid}
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
+
+
+def _ladder_emit(program_path, scan_ms):
+    """Run the JS emitter (borrell-ladder -> osoST ST + osodb_bindings.cfg). Returns (data, error)."""
+    node = shutil.which("node")
+    if not node:
+        return None, {"ok": False, "error": "node not installed (needed for the ladder emitter)"}
+    try:
+        p = subprocess.run([node, LADDER_CLI, program_path, "--scan", str(scan_ms)],
+                           capture_output=True, text=True, timeout=30)
+    except Exception as e:
+        return None, {"ok": False, "error": f"emitter failed: {e}"}
+    if p.returncode != 0:
+        try:
+            return None, {"ok": False, "stage": "emit", **json.loads(p.stderr or "{}")}
+        except Exception:
+            return None, {"ok": False, "stage": "emit", "error": (p.stderr or "")[-2000:]}
+    try:
+        return json.loads(p.stdout), None
+    except Exception:
+        return None, {"ok": False, "error": "emitter returned malformed output"}
+
+
+def ladder_compile(body):
+    import sys
+    import zipfile
+    pid = (body.get("id") or "").strip()
+    if not _ladder_id_ok(pid):
+        return {"ok": False, "error": "invalid id"}
+    d = os.path.join(LADDER_DIR, pid)
+    prog_path = os.path.join(d, "program.json")
+    if isinstance(body.get("program"), dict):
+        r = ladder_save({"id": pid, "program": body["program"]})
+        if not r.get("ok"):
+            return r
+    if not os.path.isfile(prog_path):
+        return {"ok": False, "error": "no saved program; include 'program' or call /ladder/save first"}
+    scan = int(body.get("scan_ms", 100) or 100)
+    emit, err = _ladder_emit(prog_path, scan)
+    if err:
+        return err
+    st = emit.get("st", "")
+    bindings = emit.get("bindings", "")
+    st_path = os.path.join(d, "program.osost.st")
+    cfg_path = os.path.join(d, "osodb_bindings.cfg")
+    hex_path = os.path.join(d, "program.hex")
+    open(st_path, "w").write(st)
+    open(cfg_path, "w").write(bindings)
+    # ST -> Intel HEX (P-code) with the in-tree osoST compiler
+    if not os.path.isdir(OSOST_PY_DIR):
+        return {"ok": False, "stage": "ostc", "error": "osoST compiler not found at %s" % OSOST_PY_DIR}
+    try:
+        p = subprocess.run([sys.executable, "-m", "ostc", st_path, "-o", hex_path],
+                           cwd=OSOST_PY_DIR, capture_output=True, text=True, timeout=30)
+    except Exception as e:
+        return {"ok": False, "stage": "ostc", "error": str(e)}
+    if p.returncode != 0 or not os.path.isfile(hex_path):
+        return {"ok": False, "stage": "ostc", "error": ((p.stderr or "") + (p.stdout or ""))[-2000:]}
+    # bundle an .osoproj (hex + bindings + st + source)
+    proj_path = os.path.join(d, pid + ".osoproj")
+    try:
+        with zipfile.ZipFile(proj_path, "w", zipfile.ZIP_DEFLATED) as z:
+            z.write(hex_path, "program.hex")
+            z.write(cfg_path, "osodb_bindings.cfg")
+            z.write(st_path, "program.osost.st")
+            z.write(prog_path, "program.json")
+    except Exception as e:
+        return {"ok": False, "stage": "bundle", "error": str(e)}
+    size = os.path.getsize(proj_path)
+    proj = projects_add(pid, size_bytes=size, fmt="osoproj")
+    hex_size = os.path.getsize(hex_path)
+    log("info", f"ladder compiled: {pid} (hex {hex_size}B, osoproj {size}B)")
+    return {"ok": True, "id": pid, "hex_bytes": hex_size, "bindings": bindings, "project": proj,
+            "note": "deploy with POST /api/v1/projects/%d/activate" % proj["id"]}
+
+
 # A loaded driver IS a gateway instance (a transport connection feeding tags), so the gateways
 # manager and the driver loader are the same thing seen two ways.
 _DRV_PROTO = {"mqtt": "mqtt", "modbus": "modbus", "opc-ua": "opcua", "rest": "rest",
@@ -1703,6 +1825,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(backup_status())
         if path == "/api/v1/drivers":
             return self._json(drivers_list())
+        if path == "/api/v1/ladder":
+            return self._json(ladder_list())
         if path == "/api/v1/osquery":
             return self._json({**osquery_status(), "atc_config": osquery_atc_config()})
         if path == "/api/v1/fail2ban":
@@ -1964,6 +2088,18 @@ class Handler(BaseHTTPRequestHandler):
             if act == "unload":
                 return self._json(drivers_unload(body.get("id", "")))
             return self._json({"error": "unknown drivers action"}, 404)
+        if path == "/api/v1/ladder/save":
+            try:
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            except Exception:
+                body = {}
+            return self._json(ladder_save(body))
+        if path == "/api/v1/ladder/compile":
+            try:
+                body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+            except Exception:
+                body = {}
+            return self._json(ladder_compile(body))
         if path == "/api/v1/fail2ban/unban":
             try:
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")

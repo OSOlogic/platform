@@ -1,0 +1,77 @@
+{
+  "format": "borrell-ladder",
+  "version": 1,
+  "name": "marcha_paro",
+  "description": "Marcha/paro con enclavamiento, térmico y piloto de marcha con retardo",
+  "rungs": [
+    {
+      "comment": "Motor: marcha con enclavamiento; paro y térmico NC",
+      "rows": 2,
+      "cols": 4,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "type": "NO",
+          "op": "DI.Marcha"
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "type": "NO",
+          "op": "DO.Motor"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "type": "NC",
+          "op": "DI.Paro"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "type": "NC",
+          "op": "DI.Termico"
+        },
+        {
+          "row": 0,
+          "col": 3,
+          "type": "COIL",
+          "op": "DO.Motor"
+        }
+      ],
+      "links": [
+        {
+          "row": 0,
+          "col": 1
+        }
+      ]
+    },
+    {
+      "comment": "Piloto de marcha 3 s después de arrancar",
+      "rows": 1,
+      "cols": 3,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "type": "NO",
+          "op": "DO.Motor"
+        },
+        {
+          "row": 0,
+          "col": 1,
+          "type": "TON",
+          "instance": "T_Arranque",
+          "preset": "3000"
+        },
+        {
+          "row": 0,
+          "col": 2,
+          "type": "COIL",
+          "op": "DO.Piloto"
+        }
+      ]
+    }
+  ]
+}

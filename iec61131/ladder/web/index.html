@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSOlogic — Ladder</title>
+<style>
+  :root{--bg:#0e0f12;--panel:#16181d;--panel-2:#1c1f26;--line:#2a2e37;--ink:#ece9e3;--muted:#8b8f99;
+    --accent:#f48c06;--brand:#a11313;--good:#46d17f;--warn:#e6a417;--bad:#e5484d;
+    --sans:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  :root[data-theme="light"]{--bg:#f6f7f9;--panel:#fff;--panel-2:#f1f3f5;--line:#dee2e6;--ink:#1c2024;--muted:#6c757d}
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5;display:flex;flex-direction:column}
+  header{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+  .logo{font-weight:800;font-size:17px}.logo b{color:var(--accent)}
+  .krumb{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .sp{margin-left:auto}
+  button,select{font-family:var(--sans);font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#1a1300;font-weight:600}
+  button.on{background:var(--good);border-color:var(--good);color:#06230f;font-weight:600}
+  .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+  .bar .g{display:flex;gap:6px;align-items:center}
+  .bar .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  main{flex:1 1 auto;display:flex;min-height:0}
+  #canvas{flex:1 1 auto;overflow:auto;padding:14px 16px}
+  aside{flex:0 0 360px;max-width:42vw;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+  .tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--line)}
+  .tabs button{padding:5px 10px}
+  .tabs button.sel{background:var(--panel-2);border-color:var(--accent)}
+  .panel{flex:1 1 auto;overflow:auto;padding:12px;font-family:var(--mono);font-size:12.5px;white-space:pre-wrap}
+  .pou-tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px 16px;border-bottom:1px solid var(--line);flex:0 0 auto}
+  .pou-tabs button{padding:4px 10px;font-size:12px}
+  .pou-tabs button.sel{background:var(--panel-2);border-color:var(--accent)}
+  .palette{padding:6px 16px}
+  .palette button{padding:4px 8px;font-size:12px}
+  .palette button.tsel{background:var(--panel-2);border-color:var(--accent);color:var(--accent);font-weight:600}
+  #paletteTypes button{font-family:var(--mono)}
+  .rungc{display:flex;align-items:center;gap:10px}
+  .rungc .captxt{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rc{display:inline-flex;gap:3px}
+  .rc button{padding:1px 7px;font-size:12px}
+  .rungwrap{margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+  .rungc{padding:6px 12px;font-family:var(--mono);font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--panel-2)}
+  .rungc .sec{color:var(--accent);font-weight:700}
+  .rungsvg{padding:6px 10px;overflow-x:auto}
+  svg.rung{display:block}
+  svg.rung .rail{stroke:var(--muted);stroke-width:3;stroke-linecap:round}
+  svg.rung .wire{stroke:var(--muted);stroke-width:2;stroke-linecap:round;fill:none}
+  svg.rung .contact{stroke:var(--ink);stroke-width:2;stroke-linecap:round;fill:none}
+  svg.rung .coil{stroke:var(--ink);stroke-width:2;fill:none}
+  svg.rung .fb{fill:var(--panel-2);stroke:var(--accent);stroke-width:1.5}
+  svg.rung .fb.cmp{stroke:var(--warn)} svg.rung .fb.move{stroke:#7aa2ff}
+  svg.rung .fb.call{stroke:#c08cff} svg.rung .fb.ret{stroke:var(--muted)}
+  svg.rung text{fill:var(--ink);font-family:var(--mono);font-size:10px;text-anchor:middle;dominant-baseline:middle}
+  svg.rung .lbl{fill:var(--muted)}
+  svg.rung .glyph{font-weight:700;font-size:12px}
+  svg.rung .fbtitle{font-weight:700;font-size:10px} svg.rung .fbinst,svg.rung .fbsub{fill:var(--muted);font-size:9px}
+  /* energized (online) */
+  svg.rung .hot{stroke:var(--good)!important;fill:var(--good)!important}
+  svg.rung text.hot{fill:var(--good)!important;stroke:none}
+  svg.rung .rail.hot,svg.rung .wire.hot,svg.rung .contact.hot,svg.rung .coil.hot{filter:drop-shadow(0 0 2px var(--good))}
+  svg.rung .cellhit{fill:transparent;cursor:pointer}
+  svg.rung .cellhit:hover{fill:color-mix(in srgb, var(--accent) 12%, transparent)}
+  table.vars{border-collapse:collapse;width:100%;font-size:12px}
+  table.vars td{padding:2px 6px;border-bottom:1px solid var(--line)}
+  table.vars td.v{text-align:right;font-weight:600}
+  .on1{color:var(--good)} .off0{color:var(--muted)}
+  .inbtn{margin:3px 4px 0 0}
+  .diag-e{color:var(--bad)} .diag-w{color:var(--warn)}
+  .empty{color:var(--muted);padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">OSO<b>logic</b></span>
+  <span class="krumb">ladder · borrell-ladder</span>
+  <span class="sp"></span>
+  <span class="tag" id="status">no program</span>
+  <button class="toggle" id="theme" title="theme">◐</button>
+</header>
+
+<div class="bar">
+  <div class="g">
+    <select id="samples"><option value="">Load sample…</option><option value="marcha_paro">marcha_paro</option><option value="subprogramas">subprogramas</option></select>
+    <button id="open">Open…</button>
+    <input type="file" id="file" accept=".json" hidden>
+    <button id="save">Save .json</button>
+  </div>
+  <div class="sep"></div>
+  <div class="g">
+    <button id="compile">Compile</button>
+    <button id="stBtn">Export ST</button>
+    <button id="deploy" title="compile to P-code and bundle an .osoproj on the server">⇊ Deploy</button>
+  </div>
+  <div class="sep"></div>
+  <div class="g">
+    <button id="cold">⏭ Cold start</button>
+    <button id="step">Step</button>
+    <button id="run">▶ Run</button>
+    <span class="tag">dt</span><input id="dt" type="number" value="100" style="width:64px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:4px"><span class="tag">ms</span>
+    <span class="tag" id="scan"></span>
+  </div>
+</div>
+
+<div class="bar palette" id="palette">
+  <span class="tag">Tool</span>
+  <button data-tool="pointer" class="tsel">⌖ Pointer</button>
+  <button data-tool="erase">⌫ Erase</button>
+  <button data-tool="link">┃ Link</button>
+  <span class="sep"></span>
+  <span class="tag">Place</span>
+  <span class="g" id="paletteTypes"></span>
+  <span class="sep"></span>
+  <button id="addRung">+ Rung</button>
+</div>
+
+<div class="pou-tabs" id="pouTabs"></div>
+
+<main>
+  <div id="canvas"><div class="empty">Load a sample or open a borrell-ladder .json to begin.</div></div>
+  <aside>
+    <div class="tabs">
+      <button data-tab="diag" class="sel">Diagnostics</button>
+      <button data-tab="vars">Variables</button>
+      <button data-tab="st">ST</button>
+    </div>
+    <div class="panel" id="panel"></div>
+  </aside>
+</main>
+
+<script type="module">
+import { parse, serialize } from "../engine/ladder-json.js";
+import { compile } from "../engine/ladder-compiler.js";
+import { exportSt, LadderStOptions } from "../engine/ladder-st-export.js";
+import { LadderRuntime, LadderOnlineState } from "../engine/ladder-runtime.js";
+import { LadderValueKind } from "../engine/ladder-model.js";
+import { LadderSymbolOrigin } from "../engine/ladder-compiled.js";
+import { renderRung } from "./ladder-svg.js";
+import { inferKinds, SimHost } from "./ladder-sim-host.js";
+import * as ed from "./ladder-edit.js";
+import { LadderElementType as T } from "../engine/ladder-model.js";
+
+const $ = (s) => document.querySelector(s);
+const SAMPLES = "./samples/";   // served alongside the page
+
+// ---- state ----
+let prog=null, host=null, compiled=null, rt=null, st=new LadderOnlineState();
+let activePou=0, running=null, tab="diag", stText="", diags=[], tool="pointer";
+
+// palette element types (grouped)
+const PALETTE=[
+  ["NO",T.ContactNO],["NC",T.ContactNC],["P",T.ContactRising],["N",T.ContactFalling],
+  ["( )",T.Coil],["(/)",T.CoilNegated],["(S)",T.Set],["(R)",T.Reset],
+  ["TON",T.Ton],["TOF",T.Tof],["TP",T.Tp],["CTU",T.Ctu],["CTD",T.Ctd],
+  ["=",T.CompareEQ],["≠",T.CompareNE],["<",T.CompareLT],["≤",T.CompareLE],[">",T.CompareGT],["≥",T.CompareGE],
+  ["MOV",T.Move],["─",T.Wire],["CALL",T.Call],["RET",T.Return],
+];
+function buildPalette(){
+  const c=$("#paletteTypes"); c.innerHTML="";
+  for(const [lbl,ty] of PALETTE){ const b=document.createElement("button"); b.textContent=lbl; b.dataset.ty=ty; b.title=lbl;
+    b.onclick=()=>setTool(String(ty)); c.appendChild(b); }
+}
+function setTool(t){ tool=t; document.querySelectorAll('.palette [data-tool]').forEach(b=>b.classList.toggle("tsel", b.dataset.tool===t));
+  document.querySelectorAll('#paletteTypes button').forEach(b=>b.classList.toggle("tsel", b.dataset.ty===t)); }
+
+function setStatus(s){ $("#status").textContent=s; }
+
+async function loadText(name){ const res=await fetch(SAMPLES+name+".json"); if(!res.ok) throw new Error("fetch "+name); return res.text(); }
+
+function loadProgram(json){
+  stopRun();
+  prog = parse(json);
+  host = new SimHost(inferKinds(prog));
+  activePou = 0;
+  doCompile();
+  buildPouTabs();
+  rt = null;
+  render();
+  setStatus((prog.name||"program")+" · "+prog.pouCount+" POU");
+}
+
+function doCompile(){
+  const cr = compile(prog, host);
+  compiled = cr.program;
+  diags = cr.diagnostics;
+  if(tab==="diag") renderPanel();
+  return cr.success;
+}
+
+function buildPouTabs(){
+  const t=$("#pouTabs"); t.innerHTML="";
+  for(let i=0;i<prog.pouCount;i++){
+    const b=document.createElement("button"); b.textContent=prog.pouName(i)+(i===0?"":" ("+runLabel(i)+")");
+    b.className=i===activePou?"sel":""; b.onclick=()=>{ activePou=i; buildPouTabs(); render(); };
+    t.appendChild(b);
+  }
+}
+function runLabel(i){ const sp=prog.subprograms[i-1]; return sp.run===2?"init":sp.run===1?"periodic":"call"; }
+
+// map element power for the active POU: "rung,row,col" -> energized
+function powerMap(){
+  const m=new Map();
+  if(!compiled || !rt || !st.program) return m;
+  for(let i=0;i<compiled.elements.length;i++){
+    const el=compiled.elements[i];
+    if(el.pou!==activePou) continue;
+    if(st.power[i]) m.set(el.rung+","+el.row+","+el.column, true);
+  }
+  return m;
+}
+
+function render(){
+  const c=$("#canvas");
+  if(!prog){ c.innerHTML='<div class="empty">Load a sample…</div>'; return; }
+  const rungs=prog.pouRungs(activePou);
+  const pm=powerMap();
+  const editMode = !running;
+  const railHot = !!(rt && st.program);
+  let html="";
+  if(rungs.length===0) html='<div class="empty">(no rungs in this POU) — use “+ Rung”.</div>';
+  rungs.forEach((r,ri)=>{
+    const cap=(r.section?'<span class="sec">═ '+esc(r.section)+' ═</span>  ':'')+"Rung "+(ri+1)+(r.comment?": "+esc(r.comment):"");
+    const rc = editMode ?
+      '<span class="rc">'+
+      ctrl(ri,"row+","+R","add row")+ctrl(ri,"row-","−R","remove row")+
+      ctrl(ri,"col+","+C","add column")+ctrl(ri,"col-","−C","remove column")+
+      ctrl(ri,"cmt","✎","edit comment")+ctrl(ri,"del","\u{1f5d1}","delete rung")+'</span>' : '';
+    const out=renderRung(r,{railHot, interactive:editMode, power:(row,col)=>pm.get(ri+","+row+","+col)});
+    html+='<div class="rungwrap"><div class="rungc"><span class="captxt">'+cap+'</span>'+rc+'</div><div class="rungsvg" data-ri="'+ri+'">'+out.svg+'</div></div>';
+  });
+  c.innerHTML=html;
+  $("#scan").textContent = rt ? ("scan "+rt.scanCount) : "";
+  if(editMode) wireEdit();
+}
+function ctrl(ri,act,label,title){ return '<button data-ri="'+ri+'" data-act="'+act+'" title="'+title+'">'+label+'</button>'; }
+
+function wireEdit(){
+  $("#canvas").querySelectorAll(".cellhit").forEach(h=>h.onclick=()=>{
+    const ri=+h.closest("[data-ri]").dataset.ri;
+    onCellClick(ri, +h.dataset.row, +h.dataset.col);
+  });
+  $("#canvas").querySelectorAll(".rc button").forEach(b=>b.onclick=()=>rungAct(+b.dataset.ri, b.dataset.act));
+}
+
+function onEdit(fn){
+  stopRun();
+  try{ fn(); }catch(err){ setStatus("edit error: "+err.message); return; }
+  host=new SimHost(inferKinds(prog));
+  rt=null; st=new LadderOnlineState();
+  doCompile();
+  render(); renderPanel();
+  setStatus(diags.some(d=>d.severity===1)?"compile errors":"edited · compiles");
+}
+function onCellClick(ri,row,col){
+  const rung=prog.pouRungs(activePou)[ri];
+  if(tool==="erase"){ onEdit(()=>ed.clearCell(rung,row,col)); return; }
+  if(tool==="link"){ if(row<rung.rows-1) onEdit(()=>ed.toggleLink(rung,row,col)); else setStatus("link needs a row below"); return; }
+  if(tool==="pointer"){ const e=ed.cellAt(rung,row,col); if(e) editCell(rung,e); return; }
+  const ty=Number(tool);
+  const f=promptFields(ty, ed.cellAt(rung,row,col));
+  if(f===null) return;
+  onEdit(()=>ed.placeElement(rung,row,col,ty,f));
+}
+function editCell(rung,e){ const f=promptFields(e.type,e); if(f===null) return; onEdit(()=>ed.placeElement(rung,e.row,e.column,e.type,f)); }
+function promptFields(ty, existing){
+  const need=ed.fieldsFor(ty), f={};
+  const labels={operand:"operand (bit / name)",instance:"instance name",preset:"preset (ms / count)",resetInput:"reset input (optional)",a:"compare a",b:"compare b",source:"MOVE source",destination:"MOVE destination"};
+  for(const k of need){ const v=window.prompt(labels[k]+":", existing?(existing[k]??""):""); if(v===null) return null; f[k]=v.trim()===""?null:v.trim(); }
+  return f;
+}
+function rungAct(ri,act){
+  const list=prog.pouRungs(activePou), rung=list[ri];
+  if(act==="row+") onEdit(()=>ed.addRow(rung));
+  else if(act==="row-") onEdit(()=>ed.removeRow(rung));
+  else if(act==="col+") onEdit(()=>ed.addColumn(rung));
+  else if(act==="col-") onEdit(()=>ed.removeColumn(rung));
+  else if(act==="del") onEdit(()=>ed.deleteRung(list,ri));
+  else if(act==="cmt"){ const v=window.prompt("Rung comment:", rung.comment??""); if(v!==null) onEdit(()=>{ rung.comment=v.trim()||null; }); }
+}
+
+// ---- simulation ----
+function coldStart(){
+  if(!doCompile()){ tab="diag"; selTab(); renderPanel(); return; }
+  rt=new LadderRuntime(host); rt.replace(compiled,false);
+  rt.scanDt(0); rt.copyOnlineState(st);
+  render(); if(tab==="vars") renderPanel();
+}
+function step(){ if(!rt){ coldStart(); return; } rt.scanDt(Number($("#dt").value)||0); rt.copyOnlineState(st); render(); if(tab==="vars") renderPanel(); }
+function toggleRun(){ if(running){ stopRun(); } else { if(!rt) coldStart(); const iv=Math.max(30,Number($("#dt").value)||100); running=setInterval(step,iv); $("#run").textContent="⏸ Stop"; $("#run").classList.add("on"); } }
+function stopRun(){ if(running){ clearInterval(running); running=null; $("#run").textContent="▶ Run"; $("#run").classList.remove("on"); } }
+
+// ---- panels ----
+function selTab(){ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("sel", b.dataset.tab===tab)); }
+function renderPanel(){
+  const p=$("#panel");
+  if(tab==="diag"){
+    if(!diags.length){ p.innerHTML='<span class="off0">No diagnostics — compiles clean.</span>'; return; }
+    p.innerHTML=diags.map(d=>'<div class="'+(d.severity===1?"diag-e":"diag-w")+'">'+esc(d.toString())+'</div>').join("");
+  } else if(tab==="st"){
+    p.textContent = stText || "Press “Export ST”.";
+  } else { // vars
+    if(!compiled){ p.textContent="(compile first)"; return; }
+    // inputs = host symbols not written by the ladder -> toggle/edit
+    const inputs=compiled.symbols.filter(s=>s.origin===LadderSymbolOrigin.Host && !s.writtenByLadder);
+    let html='<div style="margin-bottom:8px"><b>Inputs</b> (click to toggle)</div>';
+    for(const s of inputs){
+      const v=host.get(s.name);
+      if(s.kind===LadderValueKind.Bool) html+='<button class="inbtn '+(v?"on":"")+'" data-in="'+esc(s.name)+'">'+esc(s.name)+'</button>';
+      else html+='<div class="inbtn">'+esc(s.name)+' <input data-num="'+esc(s.name)+'" value="'+v+'" style="width:70px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:2px 4px"></div>';
+    }
+    html+='<table class="vars" style="margin-top:10px"><tr><td colspan="2"><b>All symbols</b></td></tr>';
+    for(const s of compiled.symbols){
+      if(s.origin===LadderSymbolOrigin.Constant) continue;
+      const v = st.program ? st.getValue(s.name) : (s.kind===LadderValueKind.Bool?0:0);
+      const disp = s.kind===LadderValueKind.Bool ? '<span class="'+(v?"on1":"off0")+'">'+(v?"1":"0")+'</span>' : esc(String(v));
+      html+='<tr><td>'+esc(s.name)+'</td><td class="v">'+disp+'</td></tr>';
+    }
+    html+='</table>';
+    p.innerHTML=html;
+    p.querySelectorAll("[data-in]").forEach(b=>b.onclick=()=>{ const n=b.dataset.in; host.set(n, host.get(n)?0:1); if(!running) step(); else renderPanel(); });
+    p.querySelectorAll("[data-num]").forEach(inp=>inp.onchange=()=>{ host.set(inp.dataset.num, Number(inp.value)||0); if(!running) step(); });
+  }
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+// ---- wire up ----
+$("#samples").onchange=async(e)=>{ if(!e.target.value) return; try{ loadProgram(await loadText(e.target.value)); }catch(err){ setStatus("load failed: "+err.message); } e.target.value=""; };
+$("#open").onclick=()=>$("#file").click();
+$("#file").onchange=(e)=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>{ try{ loadProgram(rd.result); }catch(err){ setStatus("parse error: "+err.message); } }; rd.readAsText(f); };
+$("#save").onclick=()=>{ if(!prog) return; const blob=new Blob([serialize(prog)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=(prog.name||"ladder")+".json"; a.click(); };
+$("#compile").onclick=()=>{ if(!prog) return; const okc=doCompile(); tab="diag"; selTab(); renderPanel(); setStatus(okc?"compiled OK":"compile errors"); };
+$("#stBtn").onclick=()=>{ if(!prog) return; const res=exportSt(prog, host, new LadderStOptions({scanMs:Number($("#dt").value)||100})); stText=res.success?res.text:("(errors)\n"+res.diagnostics.map(d=>d.toString()).join("\n")); tab="st"; selTab(); renderPanel(); };
+$("#deploy").onclick=async()=>{ if(!prog) return;
+  const id=window.prompt("Project id (letters, digits, . _ -):", (prog.name||"ladder").replace(/[^A-Za-z0-9._-]/g,"_"));
+  if(!id) return;
+  setStatus("compiling on server…");
+  try{
+    const program=JSON.parse(serialize(prog));
+    const r=await fetch("/api/v1/ladder/compile",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,program,scan_ms:Number($("#dt").value)||100})});
+    const res=await r.json();
+    stText=JSON.stringify(res,null,2); tab="st"; selTab(); renderPanel();
+    setStatus(res.ok?("deployed · P-code "+res.hex_bytes+" B · project #"+(res.project&&res.project.id)):("deploy failed: "+(res.error||res.stage||"?")));
+  }catch(err){ setStatus("deploy error (backend offline?): "+err.message); }
+};
+$("#cold").onclick=coldStart;
+$("#step").onclick=step;
+$("#run").onclick=toggleRun;
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; selTab(); renderPanel(); });
+$("#theme").onclick=()=>{ const r=document.documentElement; r.dataset.theme = r.dataset.theme==="light"?"":"light"; };
+document.querySelectorAll('.palette [data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+$("#addRung").onclick=()=>{ if(!prog) return; onEdit(()=>ed.addRung(prog.pouRungs(activePou))); };
+buildPalette(); setTool("pointer");
+selTab(); renderPanel();
+</script>
+</body>
+</html>

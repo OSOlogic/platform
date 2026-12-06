@@ -1,0 +1,7 @@
+{
+  "name": "borrell-ladder-engine",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "borrell-ladder engine (model, JSON, compiler, runtime, ST export) — JS port of Borrell.Ladder, shared by PlantManager / PLC4PC-NG. No build step, no dependencies."
+}
